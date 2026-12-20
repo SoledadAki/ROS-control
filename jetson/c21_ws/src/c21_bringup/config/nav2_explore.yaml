@@ -1,0 +1,8 @@
+# rtab_explore overrides on top of nav2.yaml.
+# The live rtabmap grid already has lidar + depth obstacles, ray-traced and corrected on loop closure;
+# a global obstacle layer on top kept stale marks (depth only marks, the rear is lidar-blind) and boxed
+# the robot in on free floor. Live obstacles stay with the local costmap and the arbiter.
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      plugins: [static_layer, inflation_layer]

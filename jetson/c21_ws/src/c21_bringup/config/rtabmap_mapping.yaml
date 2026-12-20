@@ -1,0 +1,63 @@
+# RTAB-Map fine mapping for C21 (Gemini 336L depth + RPLIDAR + wheel odom, flat floors).
+# RTAB-Map parameters are strings. Corridors: point-to-plane ICP only corrects the axes the
+# walls constrain (Icp/PointToPlaneLowComplexityStrategy 1, default) and keeps the wheel odom
+# along the corridor.
+/rtabmap/icp_odometry:
+  ros__parameters:
+    Reg/Force3DoF: "true"
+    Odom/ScanKeyFrameThr: "0.6"
+    OdomF2M/ScanSubtractRadius: "0.05"
+    OdomF2M/ScanMaxSize: "15000"
+    Icp/VoxelSize: "0.05"
+    Icp/PointToPlane: "true"
+    Icp/PointToPlaneK: "10"
+    Icp/PointToPlaneRadius: "0"
+    Icp/Iterations: "10"
+    Icp/Epsilon: "0.001"
+    Icp/MaxTranslation: "0.3"
+    Icp/MaxCorrespondenceDistance: "0.1"
+    Icp/CorrespondenceRatio: "0.2"
+    Icp/RangeMin: "0.2"
+    Icp/RangeMax: "12"
+
+/rtabmap/rtabmap:
+  ros__parameters:
+    Mem/IncrementalMemory: "true"
+    Mem/NotLinkedNodesKept: "false"
+    Mem/DepthCompressionFormat: ".png"   # gateway decodes node depth for the APP 3D cloud (RVL has no python decoder)
+    Rtabmap/DetectionRate: "1"
+    RGBD/LinearUpdate: "0.05"
+    RGBD/AngularUpdate: "0.05"
+    RGBD/NeighborLinkRefining: "true"
+    RGBD/ProximityBySpace: "true"
+    RGBD/ProximityPathMaxNeighbors: "10"
+    RGBD/OptimizeMaxError: "3"
+    RGBD/CreateOccupancyGrid: "true"
+    Reg/Force3DoF: "true"
+    Reg/Strategy: "2"                 # visual guess refined by ICP
+    Optimizer/GravitySigma: "0"
+    Vis/MinInliers: "20"
+    Vis/MaxFeatures: "600"
+    Kp/MaxFeatures: "400"
+    Icp/VoxelSize: "0.05"
+    Icp/PointToPlane: "true"
+    Icp/PointToPlaneK: "10"
+    Icp/PointToPlaneRadius: "0"
+    Icp/MaxCorrespondenceDistance: "0.1"
+    Icp/CorrespondenceRatio: "0.25"
+    Icp/RangeMin: "0.2"
+    # 2D map for the APP / Nav2: lidar + depth, ray-traced so people who walked off are cleared
+    Grid/Sensor: "2"
+    Grid/3D: "false"
+    Grid/RayTracing: "true"
+    Grid/CellSize: "0.05"
+    Grid/RangeMin: "0.2"
+    Grid/RangeMax: "5"
+    Grid/DepthDecimation: "2"
+    Grid/NormalsSegmentation: "false"
+    Grid/MaxGroundHeight: "0.05"
+    Grid/MaxObstacleHeight: "0.35"    # car top 0.26 m; desks/overhangs above are not walls
+    Grid/FootprintLength: "0.30"
+    Grid/FootprintWidth: "0.30"
+    Grid/FootprintHeight: "0.30"
+    GridGlobal/OccupancyThr: "0.6"

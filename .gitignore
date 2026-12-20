@@ -1,0 +1,26 @@
+# build outputs
+node_modules/
+dist/
+app/android/app/build/
+app/android/.gradle/
+app/android/local.properties
+app/android/capacitor-cordova-android-plugins/
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.pytest_cache/
+app_dist/
+*.apk
+
+# local personal debug client / early drafts (kept locally, excluded from repo)
+app/
+release/
+docs/
+
+# local scratch / machine specific (tmp/ holds one-off scripts with car credentials)
+tmp/
+tools/
+.claude/
+.DS_Store
