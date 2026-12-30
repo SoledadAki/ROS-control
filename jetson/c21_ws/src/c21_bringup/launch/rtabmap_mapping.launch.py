@@ -29,6 +29,7 @@ def generate_launch_description():
         # wheel_odom:=false runs ICP odometry without the wheel odom guess (chassis board off, bench tests)
         DeclareLaunchArgument('wheel_odom', default_value='true'),
         DeclareLaunchArgument('features', default_value='xfeat'),
+        DeclareLaunchArgument('database_path', default_value=DB),
         Node(package='c21_slam', executable='rgbd_prep', name='c21_rgbd_prep', output='screen'),
         Node(package='rtabmap_sync', executable='rgbd_sync', name='rgbd_sync', output='screen',
              parameters=[{'approx_sync': False, 'sync_queue_size': 10}],
@@ -46,7 +47,7 @@ def generate_launch_description():
                                   'subscribe_depth': False, 'subscribe_rgb': False,
                                   'subscribe_rgbd': True, 'subscribe_scan': True,
                                   'approx_sync': True, 'sync_queue_size': 20, 'topic_queue_size': 10,
-                                  'database_path': DB}],
+                                  'database_path': LaunchConfiguration('database_path')}],
              remappings=[('rgbd_image', images), ('scan', '/c21/slam/scan'),
                          ('odom', '/icp_odom'), ('map', '/map')],
              arguments=['-d']),

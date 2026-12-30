@@ -30,7 +30,12 @@ case "${1:-}" in
   shell) docker exec -it "$NAME" bash -c "$SETUP; exec bash" ;;
   ros2) shift; docker exec "$NAME" bash -c "$SETUP; ros2 $(printf '%q ' "$@")" ;;
   test)
-    docker run --rm "${RUN_OPTS[@]}" "$IMAGE" bash -c \
-      "$SETUP; cd /ws && python3 -m pytest -q src/c21_base/test src/c21_safety/test" ;;
+    shift
+    if [ $# -gt 0 ]; then
+      docker run --rm "${RUN_OPTS[@]}" "$IMAGE" bash -c "$SETUP; cd /ws && python3 -m pytest -q $*"
+    else
+      docker run --rm "${RUN_OPTS[@]}" "$IMAGE" bash -c \
+        "$SETUP; cd /ws && python3 -m pytest -q src/c21_base/test src/c21_safety/test src/c21_behaviors/test src/c21_gateway/test src/c21_slam/test"
+    fi ;;
   *) sed -n '2,7p' "$0"; exit 1 ;;
 esac

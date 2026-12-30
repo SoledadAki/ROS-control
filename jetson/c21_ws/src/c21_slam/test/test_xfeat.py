@@ -6,6 +6,7 @@ import pytest
 from c21_slam import xfeat as X
 
 MODEL = os.path.join(os.path.dirname(__file__), '..', 'models', 'xfeat_320x224.onnx')
+REF = MODEL[:-5] + '.ref.npz'
 
 
 def test_space_to_depth_layout():
@@ -59,9 +60,9 @@ def test_compress_roundtrip():
     assert np.array_equal(X.uncompress_mat(b), a)
 
 
-@pytest.mark.skipif(not os.path.exists(MODEL), reason='model not exported')
+@pytest.mark.skipif(not (os.path.exists(MODEL) and os.path.exists(REF)), reason='model or torch reference not exported')
 def test_matches_torch_reference():
-    ref = np.load(MODEL[:-5] + '.ref.npz')
+    ref = np.load(REF)
     xf = X.XFeat(MODEL, top_k=500)
     g = X.preprocess(ref['img'], xf.W, xf.H)
     assert np.abs(g - ref['x'][0, 0]).max() < 1e-3

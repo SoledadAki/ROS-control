@@ -1,26 +1,29 @@
-# build outputs
-node_modules/
-dist/
-app/android/app/build/
-app/android/.gradle/
-app/android/local.properties
-app/android/capacitor-cordova-android-plugins/
+# ROS 2 / colcon build artifacts
 build/
 install/
 log/
+
+# Python caches & test artifacts
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
 .pytest_cache/
-app_dist/
-*.apk
 
-# local personal debug client / early drafts (kept locally, excluded from repo)
+# Local maps, bags & runtime outputs
+*.db
+*.bag
+*.mcap
+*.pgm
+*.ply
+
+# Optional local client / scratch directories
 app/
+app_dist/
+node_modules/
+dist/
 release/
-docs/
-
-# local scratch / machine specific (tmp/ holds one-off scripts with car credentials)
 tmp/
-tools/
-.claude/
+*.apk
 .DS_Store
+Thumbs.db

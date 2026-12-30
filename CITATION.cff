@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "ROS-control: C21 Mecanum Robot ROS 2 Humble SLAM, Exploration, and Navigation Stack"
+message: "If you use this ROS 2 stack in your robot platform or research, please cite it as below."
+type: software
+authors:
+  - alias: "SoledadAki"
+repository-code: "https://github.com/SoledadAki/ROS-control"
+url: "https://github.com/SoledadAki/ROS-control"
+license: MIT
+keywords:
+  - ros2
+  - ros2-humble
+  - mecanum-robot
+  - slam-toolbox
+  - rtabmap
+  - xfeat
+  - frontier-exploration
+  - nav2
+  - jetson-orin-nx
+  - robotics

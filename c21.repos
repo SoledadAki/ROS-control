@@ -1,0 +1,8 @@
+# Third-party ROS 2 Humble source dependencies for C21 hardware bringup.
+# Usage (from repository root):
+#   vcs import jetson/c21_ws/src < c21.repos
+repositories:
+  sllidar_ros2:
+    type: git
+    url: https://github.com/Slamtec/sllidar_ros2.git
+    version: main

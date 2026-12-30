@@ -28,6 +28,7 @@ def generate_launch_description():
         DeclareLaunchArgument('lidar', default_value='true'),
         DeclareLaunchArgument('camera', default_value='true'),
         DeclareLaunchArgument('lidar_yaw', default_value='3.14159265'),
+        DeclareLaunchArgument('lidar_port', default_value=LIDAR_PORT),
 
         Node(package='c21_base', executable='base_node', name='c21_base',
              parameters=[params], output='screen', respawn=True, respawn_delay=2.0),
@@ -39,9 +40,9 @@ def generate_launch_description():
              parameters=[{'robot_description': robot_description}], output='log'),
 
         Node(package='sllidar_ros2', executable='sllidar_node', name='sllidar_node', condition=IfCondition(lidar),
-             parameters=[{'channel_type': 'serial', 'serial_port': LIDAR_PORT, 'serial_baudrate': 460800,
-                          'frame_id': 'lidar_link', 'inverted': False, 'angle_compensate': True,
-                          'scan_mode': 'Standard'}],
+             parameters=[{'channel_type': 'serial', 'serial_port': LaunchConfiguration('lidar_port'),
+                          'serial_baudrate': 460800, 'frame_id': 'lidar_link', 'inverted': False,
+                          'angle_compensate': True, 'scan_mode': 'Standard'}],
              output='log', respawn=True, respawn_delay=3.0),
 
         # Run the Orbbec node directly: the vendor gemini_330_series launch passes every

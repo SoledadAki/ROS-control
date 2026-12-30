@@ -1,7 +1,8 @@
-# C21 runtime image: ROS2 Humble + Nav2 + SLAM + drivers + app gateway deps.
-# Built on the local validated nav image (Docker Hub is unreachable from the Jetson);
-# packages come from the Tsinghua mirrors.
-FROM c21/ros2-humble:nav
+# C21 Jetson runtime image: ROS 2 Humble + Nav2 + SLAM + drivers + app gateway deps.
+# Built on a local Jetson nav image with Tsinghua mirrors; for standard Docker Hub builds
+# on any arm64/amd64 machine, use jetson/c21_ws/docker/Dockerfile.humble instead.
+ARG BASE_IMAGE=c21/ros2-humble:nav
+FROM ${BASE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
